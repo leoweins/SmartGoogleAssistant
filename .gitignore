@@ -1,0 +1,25 @@
+# Secrets / local state — never commit
+CREDENTIALS.txt
+.ha_token
+.ha_refresh_token
+.long_lived_token
+*.token
+*.env
+.env
+
+# Home Assistant runtime data
+homeassistant/config/
+homeassistant/whisper-data/
+homeassistant/piper-data/
+
+# Logs / state
+*.log
+*.cron.log
+cron.out
+gemini-watch/state.json
+gemini-watch/watch.log
+
+# Python
+__pycache__/
+*.pyc
+.DS_Store

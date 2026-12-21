@@ -1,0 +1,39 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TZ: Asia/Jerusalem
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+    depends_on:
+      - wyoming-whisper
+      - wyoming-piper
+
+  wyoming-whisper:
+    container_name: wyoming-whisper
+    image: rhasspy/wyoming-whisper:latest
+    restart: unless-stopped
+    command: --model small-int8 --language he --uri tcp://0.0.0.0:10300
+    volumes:
+      - ./whisper-data:/data
+    ports:
+      - "127.0.0.1:10300:10300"
+    environment:
+      TZ: Asia/Jerusalem
+
+  wyoming-piper:
+    container_name: wyoming-piper
+    image: rhasspy/wyoming-piper:latest
+    restart: unless-stopped
+    command: --voice he_IL-saspeech-medium --uri tcp://0.0.0.0:10200
+    volumes:
+      - ./piper-data:/data
+    ports:
+      - "127.0.0.1:10200:10200"
+    environment:
+      TZ: Asia/Jerusalem

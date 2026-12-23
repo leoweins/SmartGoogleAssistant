@@ -362,6 +362,31 @@ def leave_message(day: dt.date) -> str:
     )
 
 
+LATE_LINES = [
+    "אם לא תצאו עכשיו, המנהלת תתעצבן.",
+    "אם לא תצאו עכשיו, החתולים יכנסו בלעדיכם.",
+    "אם לא תצאו עכשיו, השומר יסגור את השער וילך להפסקת קפה.",
+    "אם לא תצאו עכשיו, הצלצול יתחיל בלעדיכם.",
+    "אם לא תצאו עכשיו, הכיתה תתחיל בלעדיכם.",
+    "אם לא תצאו עכשיו, המורה תרשום אתכם בשיעור הראשון.",
+    "אם לא תצאו עכשיו, האוטובוס יביט בכם מהחלון וימשיך הלאה.",
+    "אם לא תצאו עכשיו, ההפסקה תתחיל עוד לפני שתגיעו.",
+    "אם לא תצאו עכשיו, הספרייה תיסגר ואתם עוד בדלת.",
+    "אם לא תצאו עכשיו, תזכו להיכנס לכיתה כמו כוכבים: כולם יסתכלו עליכם.",
+    "אם לא תצאו עכשיו, תצטרכו להמציא למורה תירוץ ממש טוב.",
+    "אם לא תצאו עכשיו, אפילו השעון מתחיל להרגיש לא בנוח.",
+    "אם לא תצאו עכשיו, יהיה לכם תירוץ חדש לספר לחברים.",
+    "אם לא תצאו עכשיו, הדגים באקווריום כבר יתחילו לדאוג.",
+    "אם לא תצאו עכשיו, הצמחים יקבלו יותר תשומת לב מכם.",
+    "אם לא תצאו עכשיו, המזכירה כבר תתחיל לחפש אתכם ברשימה.",
+]
+
+
+def late_message(day: dt.date) -> str:
+    o = day.toordinal()
+    return f"שבע חמישים! אתם ממש מאחרים. {LATE_LINES[o % len(LATE_LINES)]}"
+
+
 # ---------- Playback ----------
 def get_tts_url(token: str, message: str) -> tuple[str | None, str | None]:
     """Pre-generate the TTS audio and return its URL (so the chime flows straight into speech)."""
@@ -420,7 +445,7 @@ def play_sequence(token: str, chime: bool, tts_url: str, volume: float) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=["morning", "leave"], default="morning")
+    ap.add_argument("--part", choices=["morning", "leave", "late"], default="morning")
     ap.add_argument("--dry-run", action="store_true", help="print the message, don't play")
     ap.add_argument("--date", help="simulate date YYYY-MM-DD")
     ap.add_argument("--force", action="store_true", help="don't skip holidays")
@@ -454,8 +479,10 @@ def main() -> int:
             log(f"weather error: {type(e).__name__}: {e}")
             return 1
         msg = morning_message(day, w)
-    else:
+    elif args.part == "leave":
         msg = leave_message(day)
+    else:
+        msg = late_message(day)
 
     log(f"message [{args.part}] ({day}): {msg}")
     if args.dry_run:

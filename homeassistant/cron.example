@@ -4,6 +4,7 @@
 # Morning weather briefing on the Lenovo Smart Clock (Sun–Fri)
 30 7 * * 0-5 /usr/bin/python3 /home/leoweins/SmartGoogleAssistant/homeassistant/morning_briefing.py --part morning >> /home/leoweins/SmartGoogleAssistant/homeassistant/morning_briefing.cron.log 2>&1
 40 7 * * 0-5 /usr/bin/python3 /home/leoweins/SmartGoogleAssistant/homeassistant/morning_briefing.py --part leave >> /home/leoweins/SmartGoogleAssistant/homeassistant/morning_briefing.cron.log 2>&1
+50 7 * * 0-5 /usr/bin/python3 /home/leoweins/SmartGoogleAssistant/homeassistant/morning_briefing.py --part late >> /home/leoweins/SmartGoogleAssistant/homeassistant/morning_briefing.cron.log 2>&1
 
 # Daily check of Gemini for Home availability (Israel / Hebrew) -> ntfy
 7 9 * * * /usr/bin/python3 /home/leoweins/SmartGoogleAssistant/gemini-watch/watch_gemini_availability.py >> /home/leoweins/SmartGoogleAssistant/gemini-watch/cron.out 2>&1
